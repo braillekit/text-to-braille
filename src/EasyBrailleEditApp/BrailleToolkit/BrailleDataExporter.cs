@@ -73,8 +73,8 @@ namespace BrailleToolkit
 
             string brailleText = GetAllBrailleText(out endPageNumber);
 
-            Encoding enc = Encoding.UTF8;
-            File.WriteAllText(fileName, brailleText, enc);
+            // 使用不含 BOM 的 UTF-8，避免點字設備將 BOM 當成檔案開頭的點字。
+            File.WriteAllText(fileName, brailleText);
 
             return endPageNumber;
         }
