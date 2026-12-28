@@ -12,8 +12,8 @@
 
 我們覆寫了 Hugo 預設的 Markdown 圖片渲染行為，為所有圖片自動加上 `lightbox-trigger` 類別，使其可以被 JavaScript 選取。
 
-- **檔案位置**: `layouts/_default/_markup/render-image.html`
-- **功能**: 
+- **檔案位置**: `layouts/_markup/render-image.html`
+- **功能**:
   - 保留原始圖片的 `src`, `alt`, `title` 屬性。
   - 加入 `class="lightbox-trigger"`。
   - 加入 `style="cursor: pointer;"` 提示使用者可點擊。
@@ -22,19 +22,19 @@
 
 我們利用 `hugo-book` 主題提供的注入點，將 Lightbox 的 HTML 結構與控制邏輯 (JavaScript) 注入到頁面底部。
 
-- **檔案位置**: `layouts/partials/docs/inject/body.html`
+- **檔案位置**: `layouts/_partials/docs/inject/body.html`
 - **功能**:
   - **HTML**: 定義 `#lightbox-modal` 容器，包含關閉按鈕、圖片容器與標題容器。
-  - **JavaScript**: 
+  - **JavaScript**:
     - 監聽所有 `.lightbox-trigger` 的點擊事件。
     - 點擊圖片時，顯示模態視窗並載入對應圖片。
     - 支援點擊關閉按鈕、點擊背景或按 `Escape` 鍵關閉視窗。
 
-### 3. 樣式定義 (`_custom.scss`)
+### 3. 樣式定義 (`custom.css`)
 
 我們在自訂樣式檔中加入了 Lightbox 所需的 CSS。
 
-- **檔案位置**: `assets/_custom.scss`
+- **檔案位置**: `assets/styles/custom.css`
 - **功能**:
   - 定義模態視窗的全螢幕遮罩 (半透明黑色背景)。
   - 設定圖片的最大寬度與高度 (RWD)，確保不超出螢幕。
