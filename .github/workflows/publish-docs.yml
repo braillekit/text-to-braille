@@ -34,9 +34,8 @@ jobs:
       - name: Build
         working-directory: ./docs-user
         run: |
-          go mod download all
-          cat go.sum
           hugo --minify
+          git diff --exit-code -- go.mod go.sum
           test -s public/index.html
           grep -q 'lightbox-modal' public/index.html
           grep -rEq 'class="?lightbox-trigger' public --include='*.html'
