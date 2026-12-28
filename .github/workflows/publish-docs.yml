@@ -29,17 +29,17 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.172.0'
+          hugo-version: '0.173.2'
 
       - name: Build
         working-directory: ./docs-user
         run: |
-          go mod download
+          go mod download all
           cat go.sum
           hugo --minify
           test -s public/index.html
           grep -q 'lightbox-modal' public/index.html
-          grep -rq 'class=lightbox-trigger' public --include='*.html'
+          grep -rEq 'class="?lightbox-trigger' public --include='*.html'
           grep -rq 'lightbox-modal' public --include='*.css'
 
       - uses: actions/upload-artifact@v4
