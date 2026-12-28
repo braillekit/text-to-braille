@@ -1,5 +1,5 @@
 baseURL = 'https://braillekit.github.io/text-to-braille/'
-languageCode = 'zh-tw'
+locale = 'zh-tw'
 title = '易點雙視-文件中心'
 
 contentDir = 'content'
@@ -26,10 +26,10 @@ BookDateFormat = '2006年1月2日'
 path = "github.com/alex-shpak/hugo-book"
 [module.hugoVersion]
 extended = false
-min = "0.110.0"
+min = "0.158.0"
 
-[menu]
-[[menu.main]]
+[menus]
+[[menus.main]]
 name = "易點雙視"
 url = "/"
 weight = 10

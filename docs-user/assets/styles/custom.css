@@ -1,19 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
 
-/*
-  You can add custom styles here.
-  It could be plugins:
-    @import "plugins/numbered";
-    @import "plugins/scrollbars";
-  Or custom styles:
-    body { background: white; }
-  Or even theme mixins:
-    @mixin theme-light {
-      --body-background: white;
-      --body-font-color: black;
-      ...
-    }
-*/
 :root {
   --font-size: 1.2rem;
   --font-size-smaller: 1rem;
@@ -43,17 +29,17 @@ body {
 
 /* Lightbox Modal Styles */
 .lightbox-modal {
-  display: none; 
-  position: fixed; 
-  z-index: 1000; 
-  padding-top: 50px; 
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  padding-top: 50px;
   left: 0;
   top: 0;
-  width: 100%; 
-  height: 100%; 
-  overflow: auto; 
-  background-color: rgb(0,0,0); 
-  background-color: rgba(0,0,0,0.9); 
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0,0,0);
+  background-color: rgba(0,0,0,0.9);
 }
 
 .lightbox-content {
@@ -76,13 +62,13 @@ body {
   height: 150px;
 }
 
-.lightbox-content, #caption {  
+.lightbox-content, #caption {
   animation-name: zoom;
   animation-duration: 0.3s;
 }
 
 @keyframes zoom {
-  from {transform:scale(0)} 
+  from {transform:scale(0)}
   to {transform:scale(1)}
 }
 

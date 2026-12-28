@@ -2,35 +2,66 @@ name: Publish Docs
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
+  pull_request:
+    paths:
+      - 'docs-user/**'
+      - '.github/workflows/publish-docs.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
         with:
-          submodules: true  # Fetch Hugo themes (true OR recursive)
-          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: docs-user/go.mod
+          cache-dependency-path: docs-user/go.sum
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
-          extended: true
+          hugo-version: '0.172.0'
 
       - name: Build
         working-directory: ./docs-user
-        run: hugo --minify
+        run: |
+          go mod download
+          cat go.sum
+          hugo --minify
+          test -s public/index.html
+          grep -q 'lightbox-modal' public/index.html
+          grep -rq 'class=lightbox-trigger' public --include='*.html'
+          grep -rq 'lightbox-modal' public --include='*.css'
 
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: docs
+          path: docs-user/public
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs
+          path: public
+
+      - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs-user/public
+          publish_dir: ./public
